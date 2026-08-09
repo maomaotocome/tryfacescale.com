@@ -32,7 +32,10 @@ export function PslLearningHub() {
             <p className="text-primary text-xs font-extrabold tracking-[0.14em] uppercase">
               {m['facescale.learn.eyebrow']()}
             </p>
-            <h2 className="mt-5 max-w-xl font-serif text-4xl leading-[1.04] font-bold tracking-[-0.055em] text-balance sm:text-5xl">
+            <h2
+              id="psl-scale-guide-title"
+              className="mt-5 max-w-xl font-serif text-4xl leading-[1.04] font-bold tracking-[-0.055em] text-balance sm:text-5xl"
+            >
               {m['facescale.learn.title']()}
             </h2>
             <p className="text-muted-foreground mt-6 max-w-xl text-base leading-8">
@@ -43,7 +46,7 @@ export function PslLearningHub() {
             </p>
             <Link
               href="/psl-scale"
-              className="decoration-primary mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold underline decoration-2 underline-offset-4"
+              className="decoration-primary focus-visible:ring-primary mt-7 inline-flex min-h-11 items-center gap-2 text-sm font-extrabold underline decoration-2 underline-offset-4 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               {m['facescale.learn.full_guide']()}
               <ArrowRight className="size-4" />
@@ -51,7 +54,12 @@ export function PslLearningHub() {
           </div>
 
           <div className="min-w-0">
-            <div className="border-foreground overflow-x-auto border">
+            <div
+              role="region"
+              aria-labelledby="psl-scale-guide-title"
+              tabIndex={0}
+              className="border-foreground focus-visible:ring-primary overflow-x-auto overscroll-x-contain border focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+            >
               <table className="w-full min-w-[34rem] border-collapse text-left text-sm">
                 <caption className="sr-only">
                   {m['facescale.learn.table_caption']()}
@@ -92,33 +100,46 @@ export function PslLearningHub() {
           </div>
         </div>
 
-        <div className="border-border bg-border mt-20 grid gap-px border lg:grid-cols-3">
-          <article className="bg-card p-7 sm:p-8">
-            <BookOpen className="text-primary size-6" />
-            <h3 className="mt-5 font-serif text-2xl font-bold tracking-[-0.035em]">
+        <div className="border-foreground mt-20 grid border-y lg:grid-cols-[1.1fr_0.9fr]">
+          <article className="facescale-paper p-7 sm:p-9 lg:row-span-2 lg:border-r lg:p-10">
+            <div className="flex items-center justify-between gap-6">
+              <BookOpen className="text-primary size-6" />
+              <span className="text-muted-foreground font-mono text-[0.62rem] font-bold tracking-[0.12em]">
+                01 / 03
+              </span>
+            </div>
+            <h3 className="mt-16 max-w-md font-serif text-3xl font-bold tracking-[-0.04em] sm:text-4xl">
               {m['facescale.learn.rating_title']()}
             </h3>
-            <p className="text-muted-foreground mt-3 text-sm leading-7">
+            <p className="text-muted-foreground mt-4 max-w-lg text-sm leading-7">
               {m['facescale.learn.rating_body']()}
             </p>
           </article>
-          <article className="bg-card p-7 sm:p-8">
-            <Calculator className="text-primary size-6" />
-            <h3 className="mt-5 font-serif text-2xl font-bold tracking-[-0.035em]">
-              {m['facescale.learn.compare_title']()}
-            </h3>
-            <p className="text-muted-foreground mt-3 text-sm leading-7">
-              {m['facescale.learn.compare_body']()}
-            </p>
+          <article className="bg-card border-foreground/30 p-7 sm:p-8 lg:border-b">
+            <div className="grid gap-6 sm:grid-cols-[3rem_1fr] sm:items-start">
+              <Calculator className="text-primary size-6" />
+              <div>
+                <h3 className="font-serif text-2xl font-bold tracking-[-0.035em]">
+                  {m['facescale.learn.compare_title']()}
+                </h3>
+                <p className="text-muted-foreground mt-3 text-sm leading-7">
+                  {m['facescale.learn.compare_body']()}
+                </p>
+              </div>
+            </div>
           </article>
           <article className="bg-card p-7 sm:p-8">
-            <ShieldCheck className="text-primary size-6" />
-            <h3 className="mt-5 font-serif text-2xl font-bold tracking-[-0.035em]">
-              {m['facescale.learn.responsible_title']()}
-            </h3>
-            <p className="text-muted-foreground mt-3 text-sm leading-7">
-              {m['facescale.learn.responsible_body']()}
-            </p>
+            <div className="grid gap-6 sm:grid-cols-[3rem_1fr] sm:items-start">
+              <ShieldCheck className="text-primary size-6" />
+              <div>
+                <h3 className="font-serif text-2xl font-bold tracking-[-0.035em]">
+                  {m['facescale.learn.responsible_title']()}
+                </h3>
+                <p className="text-muted-foreground mt-3 text-sm leading-7">
+                  {m['facescale.learn.responsible_body']()}
+                </p>
+              </div>
+            </div>
           </article>
         </div>
 
@@ -137,7 +158,7 @@ export function PslLearningHub() {
             </div>
             <Link
               href="/#analyzer"
-              className="bg-foreground text-background hover:bg-primary hover:text-primary-foreground inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-extrabold transition-colors"
+              className="bg-foreground text-background hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-md px-5 py-3 text-sm font-extrabold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               {m['facescale.cluster.cta']()}
               <ArrowRight className="size-4" />
@@ -148,7 +169,7 @@ export function PslLearningHub() {
               <Link
                 key={guide.href}
                 href={guide.href}
-                className="border-foreground/30 hover:bg-card flex min-h-28 items-start justify-between gap-4 border-b p-5 transition-colors sm:border-r lg:[&:nth-child(5)]:border-r-0"
+                className="border-foreground/30 hover:bg-card focus-visible:ring-primary flex min-h-28 items-start justify-between gap-4 border-b p-5 transition-colors duration-200 focus-visible:z-10 focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset sm:border-r lg:[&:nth-child(5)]:border-r-0"
               >
                 <span className="font-bold">{guide.label}</span>
                 <span className="text-primary font-serif text-lg font-bold">
