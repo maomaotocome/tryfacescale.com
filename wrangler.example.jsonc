@@ -17,6 +17,7 @@
     // sync with .env.production (better-auth trustedOrigins, payment callbacks).
     "VITE_APP_URL": "https://tryfacescale.com",
     "VITE_APP_NAME": "Try Face Scale",
+    "VITE_CONTACT_EMAIL": "hello@tryfacescale.com",
   },
   "routes": [
     { "pattern": "tryfacescale.com", "custom_domain": true },

@@ -21,6 +21,7 @@ export const envConfigs: Record<string, string> = {
     publicEnv('VITE_APP_DESCRIPTION') ??
     'Private, auditable PSL estimates and facial geometry analysis that run in your browser.',
   app_logo: publicEnv('VITE_APP_LOGO') ?? '/logo.svg',
+  contact_email: publicEnv('VITE_CONTACT_EMAIL') ?? 'hello@tryfacescale.com',
 
   // Database
   database_url: procEnv.DATABASE_URL ?? '',

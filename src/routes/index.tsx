@@ -94,6 +94,7 @@ function HomePage() {
         '@id': `${envConfigs.app_url}/#organization`,
         name: envConfigs.app_name,
         url: envConfigs.app_url,
+        email: envConfigs.contact_email,
         logo: {
           '@type': 'ImageObject',
           url: `${envConfigs.app_url}/logo.svg`,
