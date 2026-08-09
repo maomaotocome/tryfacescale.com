@@ -1,0 +1,6 @@
+# Versioned on-device vision assets are immutable. Cloudflare Workers Static
+# Assets reads this file at build/deploy time and applies these response headers.
+/models/mediapipe/*
+  Cache-Control: public, max-age=31536000, immutable
+  Cross-Origin-Resource-Policy: same-origin
+  X-Content-Type-Options: nosniff

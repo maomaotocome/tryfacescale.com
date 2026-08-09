@@ -1,0 +1,61 @@
+export const meta = {
+  title: 'FaceScale Privacy: Your Photo Stays on Your Device',
+  description:
+    'Learn how FaceScale processes face photos locally, what network requests occur, and what information is not collected.',
+  updated_at: '2026-08-05',
+};
+
+## The short version
+
+FaceScale analyzes your selected photo inside your browser. The photo and facial landmarks are not uploaded to a FaceScale server, stored in an account or added to a database.
+
+## Photo processing
+
+When you select a photo:
+
+1. The browser creates a temporary local preview.
+2. The image is decoded into browser memory and resized for analysis.
+3. A face landmark model runs on the device.
+4. FaceScale calculates quality checks and normalized ratios locally.
+5. The working image is released when you clear it, replace it or close the page.
+
+FaceScale does not provide face recognition and does not create or retain an identity template.
+
+## Model and runtime downloads
+
+The first analysis downloads versioned MediaPipe WebAssembly and Face Landmarker files from the same `tryfacescale.com` origin. Cloudflare may serve those static files from its edge cache and therefore receives ordinary request information such as your IP address and browser headers. **Your selected photo is not included in those requests.** Browser caching reduces repeat downloads.
+
+## Analytics
+
+FaceScale can record coarse product events such as “photo selected,” “analysis completed” or a broad failure reason. Event data must not include:
+
+- The selected photo
+- Facial landmarks or biometric templates
+- The exact analysis score
+- File names or embedded photo metadata
+
+If no analytics provider is configured, these events are not transmitted.
+
+## Local result card
+
+The default downloadable result card is generated in your browser and does not contain the original face photo. It contains the PSL estimate range, geometry score, dimension scores and scoring versions.
+
+## Cookies and accounts
+
+The public FaceScale calculator does not require an account. The language or theme controls supplied by the site framework may use local browser storage or a preference cookie. Core photo analysis does not depend on advertising cookies.
+
+## Third-party links
+
+Pages may link to external websites. Their privacy practices are governed by their own policies.
+
+## Children
+
+FaceScale is not designed to rank children or facilitate appearance comparison among minors. Parents and guardians should supervise use where appropriate.
+
+## Changes
+
+If FaceScale later introduces server-side photo processing, accounts or cloud history, this policy and the product consent flow must be updated before those features are enabled.
+
+## Contact
+
+Privacy questions and deletion requests for any account data can be sent to [hello@tryfacescale.com](mailto:hello@tryfacescale.com). Do not attach personal photos.

@@ -1,7 +1,7 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, redirect } from '@tanstack/react-router';
 
-import { staticPageRouteOptions } from './-static-page';
-
-export const Route = createFileRoute('/(pages)/terms-of-service')(
-  staticPageRouteOptions('terms-of-service')
-);
+export const Route = createFileRoute('/(pages)/terms-of-service')({
+  beforeLoad: () => {
+    throw redirect({ to: '/terms', statusCode: 308 });
+  },
+});

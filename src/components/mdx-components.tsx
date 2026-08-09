@@ -94,4 +94,36 @@ export const mdxComponents: MDXComponents = {
   hr: ({ className, ...props }: HTMLAttributes<HTMLHRElement>) => (
     <hr className={cn('border-border my-8', className)} {...props} />
   ),
+  table: ({ className, ...props }: HTMLAttributes<HTMLTableElement>) => (
+    <div className="border-border my-5 overflow-x-auto border">
+      <table
+        className={cn(
+          'w-full min-w-[32rem] border-collapse text-sm',
+          className
+        )}
+        {...props}
+      />
+    </div>
+  ),
+  thead: ({ className, ...props }: HTMLAttributes<HTMLTableSectionElement>) => (
+    <thead className={cn('bg-muted text-foreground', className)} {...props} />
+  ),
+  th: ({ className, ...props }: HTMLAttributes<HTMLTableCellElement>) => (
+    <th
+      className={cn(
+        'border-border border-b px-4 py-3 text-left font-bold',
+        className
+      )}
+      {...props}
+    />
+  ),
+  td: ({ className, ...props }: HTMLAttributes<HTMLTableCellElement>) => (
+    <td
+      className={cn(
+        'border-border border-b px-4 py-3 align-top tabular-nums',
+        className
+      )}
+      {...props}
+    />
+  ),
 };

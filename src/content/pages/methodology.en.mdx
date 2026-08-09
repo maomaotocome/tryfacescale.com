@@ -1,0 +1,124 @@
+export const meta = {
+  title: 'Try Face Scale Methodology: Formulas, Tests and Limits',
+  description:
+    'Audit the photo-quality gates, landmark ratios, geometry weights, PSL range mapping, validation tests, versions and limitations used by Try Face Scale.',
+  updated_at: '2026-08-05',
+};
+
+## Product contract
+
+Try Face Scale is an explainable, browser-based facial geometry tool. It returns two separate outputs:
+
+- A versioned **0–100 geometry score** calculated from normalized landmark distances.
+- An entertainment-oriented **1–8 PSL estimate range** mapped from that geometry score and widened when photo confidence is lower.
+
+Neither output is a medical assessment, identity system, population percentile or objective measure of attractiveness.
+
+## Local landmark detection
+
+After you select **Analyze this photo**, the browser loads MediaPipe Tasks Vision and its Face Landmarker model. The selected image is decoded in browser memory and passed to the local model. Try Face Scale does not send the image or detected landmarks to its application server.
+
+The detector requests up to two faces so group photos can be rejected. A valid analysis requires exactly one detected face. The result overlay uses only selected lines from the model’s landmark output and remains in the current tab.
+
+Implementation references:
+
+- [Google MediaPipe Face Landmarker for web](https://ai.google.dev/edge/mediapipe/solutions/vision/face_landmarker/web_js)
+- [Real-time Facial Surface Geometry from Monocular Video on Mobile GPUs](https://arxiv.org/abs/1907.06724)
+
+These sources describe the landmark technology; they do not validate the Try Face Scale scoring choices.
+
+## Photo quality gate
+
+Before scoring, the tool evaluates:
+
+- Exactly one detected face
+- Face width, height and frame coverage
+- Head roll and approximate yaw/pitch offset
+- Overall image brightness
+- Sharpness estimated from local luminance-edge variance
+
+Photos outside the accepted range receive a specific correction message instead of a score. Photo quality affects confidence, never geometry points.
+
+## Normalization and exposed measurements
+
+Distances are divided by detected face width or height so normal image resizing does not change the underlying ratios. The result dossier exposes the following values:
+
+| Measurement                     | Scoring center | Zero-contribution tolerance |
+| ------------------------------- | -------------: | --------------------------: |
+| Face height / width             |           1.35 |                       ±0.38 |
+| Inner-eye distance / face width |           0.24 |                       ±0.12 |
+| Nose width / face width         |           0.25 |                       ±0.13 |
+| Mouth width / face width        |           0.38 |                       ±0.16 |
+| Mouth / nose width              |           1.52 |                       ±0.80 |
+| Eye-line tilt magnitude         |           4.0° |                      ±14.0° |
+
+These centers and tolerances are **product-defined scoring parameters**. They are not medical norms, demographic averages or universal ideals. For a centered measurement, the contribution decreases linearly as absolute distance from the center increases and reaches zero at approximately the published tolerance.
+
+## Geometry score — `facescale-v2.0`
+
+### Proportion — 35%
+
+Combines normalized face height-to-width, inner-eye spacing, nose width and mouth width.
+
+### Symmetry — 30%
+
+Compares corresponding left and right landmarks across the estimated facial centerline. Horizontal mirror error and vertical mismatch are combined. Natural asymmetry is normal and this dimension is not a health diagnosis.
+
+### Structural balance — 25%
+
+Compares three vertical segments plus nose and mouth centering. It describes selected two-dimensional relationships, not whether a face is “correct.”
+
+### Feature signals — 10%
+
+Combines eye-line tilt magnitude, eye-level difference and mouth-to-nose width. No one feature can dominate the overall result.
+
+The exact overall formula is:
+
+`0.35 × proportion + 0.30 × symmetry + 0.25 × balance + 0.10 × feature signals`
+
+## PSL range mapping — `psl-estimate-v1.0`
+
+The estimate midpoint is a deliberately simple, auditable mapping:
+
+`midpoint = clamp(1 + geometry score × 0.07, 1, 8)`
+
+The half-width is controlled by confidence:
+
+`uncertainty = clamp(0.24 + (100 − confidence) × 0.012, 0.3, 0.7)`
+
+The displayed lower and upper values are the midpoint minus/plus uncertainty, rounded to one decimal and clamped to 1–8. This mapping is an entertainment convention for interpreting a community term. It has not been calibrated against a representative attractiveness-rating dataset.
+
+## Validation system
+
+Automated tests run against the pure scoring layer and currently verify:
+
+- PSL output clamping and monotonic mapping
+- Tier-boundary behavior
+- Wider ranges when photo confidence is lower
+- Deterministic output from identical landmarks
+- Invariance under uniform image scaling and translation
+- Horizontal-mirror invariance for the measured result
+- Presence of the complete auditable measurement set
+
+Before a release changes any scoring constant, the project must also run a private manual photo matrix covering repeat analysis, mirror, crop, moderate pose, lighting, blur and multiple browser/device conditions. Test photos must never be committed. Passing these checks demonstrates implementation consistency; it does **not** scientifically validate attractiveness scoring.
+
+## Version history
+
+- **facescale-v2.0 / psl-estimate-v1.0 — 2026-08-05:** added the separate PSL range, published parameters and evidence overlay; corrected eye-line tilt so horizontal mirroring does not change the measured result.
+- **facescale-v1.0 — 2026-08-04:** initial four-dimension geometry score and photo-quality gate.
+
+Results from different versions should not be compared as though they used the same formula.
+
+## Known limitations
+
+- Lens choice and camera distance alter apparent proportions.
+- Hair, glasses, facial hair, makeup and expression can affect landmarks.
+- Two-dimensional points cannot fully describe three-dimensional structure.
+- A simple quality score cannot model every source of photo uncertainty.
+- Model performance can vary across faces, devices and image conditions.
+- The scoring centers are design choices and may encode narrow aesthetic assumptions.
+- Small differences are not evidence that a person’s appearance changed.
+
+## Corrections and contact
+
+We publish implementation details so factual errors can be challenged. Send reproducible issues, browser details and the score versions shown in the result to [hello@tryfacescale.com](mailto:hello@tryfacescale.com). Do not email personal photos.

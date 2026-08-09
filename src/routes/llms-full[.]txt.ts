@@ -1,13 +1,41 @@
 import { createFileRoute } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
-import { baseLocale } from '@/paraglide/runtime.js';
-import { getLocalPosts, mergePosts } from '@/content/posts';
 
 const STATIC_PAGES: { path: string; title: string; description: string }[] = [
-  { path: '', title: 'Home', description: 'Landing page' },
-  { path: '/pricing', title: 'Pricing', description: 'Pricing plans' },
-  { path: '/blog', title: 'Blog', description: 'Blog posts and articles' },
+  {
+    path: '',
+    title: 'Free PSL Test and Face Scale Calculator',
+    description:
+      'Private PSL estimate range with an auditable geometry breakdown',
+  },
+  {
+    path: '/psl-scale',
+    title: 'PSL Scale Guide',
+    description:
+      '1–8 tiers, mapping, limitations and responsible interpretation',
+  },
+  {
+    path: '/methodology',
+    title: 'Methodology',
+    description:
+      'Published formulas, parameters, validation tests, versions and limits',
+  },
+  {
+    path: '/privacy',
+    title: 'Privacy',
+    description: 'Local processing and data handling',
+  },
+  {
+    path: '/about',
+    title: 'About',
+    description: 'Purpose and editorial principles',
+  },
+  {
+    path: '/terms',
+    title: 'Terms',
+    description: 'Terms of use and disclaimers',
+  },
 ];
 
 export const Route = createFileRoute('/llms-full.txt')({
@@ -28,55 +56,20 @@ export const Route = createFileRoute('/llms-full.txt')({
           ),
         ];
 
-        let posts = getLocalPosts(baseLocale);
-        try {
-          const { listPublishedArticles, findPublishedBySlug } =
-            await import('@/modules/posts/service');
-          const rows = await listPublishedArticles().catch(() => []);
-          const dbPosts = rows.map((row) => ({
-            slug: row.slug,
-            title: row.title || row.slug,
-            description: row.description || '',
-            createdAt: new Date(row.createdAt).toISOString(),
-            source: 'db' as const,
-          }));
-          posts = mergePosts(dbPosts, posts);
-
-          if (posts.length > 0) {
-            lines.push('', '## Blog Posts', '');
-
-            for (const post of posts) {
-              lines.push(`### ${post.title}`, '');
-              lines.push(`URL: ${app_url}/blog/${post.slug}`);
-              if (post.description)
-                lines.push(`Description: ${post.description}`);
-              lines.push('');
-
-              if (post.source === 'db') {
-                const detail = await findPublishedBySlug(post.slug).catch(
-                  () => null
-                );
-                if (detail?.content) {
-                  lines.push(detail.content, '');
-                }
-              }
-
-              lines.push('---', '');
-            }
-          }
-        } catch {
-          // Database unreachable — list local posts without content.
-          if (posts.length > 0) {
-            lines.push('', '## Blog Posts', '');
-            for (const post of posts) {
-              lines.push(`### ${post.title}`, '');
-              lines.push(`URL: ${app_url}/blog/${post.slug}`);
-              if (post.description)
-                lines.push(`Description: ${post.description}`);
-              lines.push('', '---', '');
-            }
-          }
-        }
+        lines.push(
+          '',
+          '## Product behavior',
+          '',
+          '- FaceScale analyzes one clear, front-facing portrait at a time.',
+          '- The photo is decoded and analyzed in the browser; FaceScale does not upload it to an application server.',
+          '- The result separates an entertainment-oriented 1–8 PSL estimate range from an auditable 0–100 geometry score.',
+          '- The evidence panel includes proportion, symmetry, structural balance, feature signals, normalized ratios, confidence and both scoring versions.',
+          '- The result is for entertainment and self-exploration, not an objective measure of attractiveness, identity, health or worth.',
+          '',
+          '## Scoring scope',
+          '',
+          'Try Face Scale compares normalized facial landmark ratios with versioned, product-defined scoring parameters. The PSL mapping is a published entertainment convention, not a calibrated population percentile. Camera angle, lens distortion, lighting, expression and image quality can change the output.'
+        );
 
         lines.push('');
 

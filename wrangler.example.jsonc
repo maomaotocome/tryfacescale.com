@@ -5,7 +5,8 @@
 // the generated .output/server/wrangler.json; deploy with `pnpm cf:deploy`.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "shipany-tanstack",
+  "name": "tryfacescale-com",
+  "compatibility_date": "2026-08-05",
   "compatibility_flags": ["nodejs_compat"],
   "observability": {
     "enabled": true,
@@ -14,13 +15,17 @@
     "DATABASE_PROVIDER": "d1",
     // Server-side runtime fallbacks for the build-time VITE_* values — keep in
     // sync with .env.production (better-auth trustedOrigins, payment callbacks).
-    "VITE_APP_URL": "https://<worker>.<your-subdomain>.workers.dev",
-    "VITE_APP_NAME": "My App",
+    "VITE_APP_URL": "https://tryfacescale.com",
+    "VITE_APP_NAME": "Try Face Scale",
   },
+  "routes": [
+    { "pattern": "tryfacescale.com", "custom_domain": true },
+    { "pattern": "www.tryfacescale.com", "custom_domain": true },
+  ],
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "shipany-db",
+      "database_name": "tryfacescale-db",
       "database_id": "REPLACE_WITH_OUTPUT_OF_WRANGLER_D1_CREATE",
       "migrations_dir": "drizzle",
     },

@@ -9,20 +9,54 @@ import { md5 } from '@/lib/hash';
 import { enforceMinIntervalRateLimit } from '@/lib/rate-limit';
 import { respData, respErr } from '@/lib/resp';
 
-const extFromMime = (mimeType: string) => {
-  const map: Record<string, string> = {
-    'image/jpeg': 'jpg',
-    'image/jpg': 'jpg',
-    'image/png': 'png',
-    'image/webp': 'webp',
-    'image/gif': 'gif',
-    'image/svg+xml': 'svg',
-    'image/avif': 'avif',
-    'image/heic': 'heic',
-    'image/heif': 'heif',
-  };
-  return map[mimeType] || '';
-};
+const MAX_FILES_PER_REQUEST = 10;
+
+function ascii(bytes: Uint8Array, start: number, end: number) {
+  return String.fromCharCode(...bytes.slice(start, end));
+}
+
+function detectRasterImage(bytes: Uint8Array) {
+  if (
+    bytes.length >= 3 &&
+    bytes[0] === 0xff &&
+    bytes[1] === 0xd8 &&
+    bytes[2] === 0xff
+  ) {
+    return { ext: 'jpg', contentType: 'image/jpeg' };
+  }
+  if (
+    bytes.length >= 8 &&
+    bytes[0] === 0x89 &&
+    ascii(bytes, 1, 4) === 'PNG' &&
+    bytes[4] === 0x0d &&
+    bytes[5] === 0x0a &&
+    bytes[6] === 0x1a &&
+    bytes[7] === 0x0a
+  ) {
+    return { ext: 'png', contentType: 'image/png' };
+  }
+  if (
+    bytes.length >= 12 &&
+    ascii(bytes, 0, 4) === 'RIFF' &&
+    ascii(bytes, 8, 12) === 'WEBP'
+  ) {
+    return { ext: 'webp', contentType: 'image/webp' };
+  }
+  if (
+    bytes.length >= 6 &&
+    (ascii(bytes, 0, 6) === 'GIF87a' || ascii(bytes, 0, 6) === 'GIF89a')
+  ) {
+    return { ext: 'gif', contentType: 'image/gif' };
+  }
+  if (
+    bytes.length >= 12 &&
+    ascii(bytes, 4, 8) === 'ftyp' &&
+    ['avif', 'avis'].includes(ascii(bytes, 8, 12))
+  ) {
+    return { ext: 'avif', contentType: 'image/avif' };
+  }
+  return null;
+}
 
 // Cap for the no-storage local-disk fallback (dev). Configurable via INLINE_IMAGE_MAX_KB.
 const INLINE_MAX_BYTES =
@@ -43,6 +77,9 @@ async function POST({ request }: { request: Request }) {
     const formData = await request.formData();
     const files = formData.getAll('files') as File[];
     if (!files.length) return respErr('No files provided');
+    if (files.length > MAX_FILES_PER_REQUEST) {
+      return respErr(`Upload at most ${MAX_FILES_PER_REQUEST} images at once`);
+    }
 
     const storage = await getStorage();
     const uploadResults: Array<{
@@ -53,19 +90,22 @@ async function POST({ request }: { request: Request }) {
     }> = [];
 
     for (const file of files) {
-      if (!file.type.startsWith('image/')) {
-        return respErr(`File ${file.name} is not an image`);
+      if (file.size === 0 || file.size > INLINE_MAX_BYTES) {
+        const limitKb = Math.round(INLINE_MAX_BYTES / 1024);
+        return respErr(`Each image must be between 1 byte and ${limitKb}KB`);
       }
 
       const arrayBuffer = await file.arrayBuffer();
       const body = new Uint8Array(arrayBuffer);
+      const detected = detectRasterImage(body);
+      if (!detected) {
+        return respErr(
+          'Only verified JPEG, PNG, WebP, GIF or AVIF images are allowed'
+        );
+      }
 
       const digest = md5(body);
-      const ext =
-        (extFromMime(file.type) || file.name.split('.').pop() || 'bin').replace(
-          /[^a-zA-Z0-9]/g,
-          ''
-        ) || 'bin';
+      const { ext, contentType } = detected;
       // R2Provider prepends its own uploadPath (default `uploads`), so the object
       // key is the bare filename. The local fallback uses `public/uploads/<file>`.
       const objectKey = `${digest}.${ext}`;
@@ -74,12 +114,6 @@ async function POST({ request }: { request: Request }) {
       // local URL. Avoids inlining a giant base64 data URL into DB columns (some
       // are varchar(255)). Configure R2 (admin → Storage) for production.
       if (!storage) {
-        if (body.length > INLINE_MAX_BYTES) {
-          const limitKb = Math.round(INLINE_MAX_BYTES / 1024);
-          return respErr(
-            `Image too large (${(body.length / 1024).toFixed(0)}KB > ${limitKb}KB). Configure storage or use a smaller image.`
-          );
-        }
         const dir = path.join(process.cwd(), 'public', 'uploads');
         await mkdir(dir, { recursive: true });
         await writeFile(path.join(dir, objectKey), body);
@@ -109,7 +143,7 @@ async function POST({ request }: { request: Request }) {
       const result = await storage.uploadFile({
         body,
         key: objectKey,
-        contentType: file.type,
+        contentType,
         disposition: 'inline',
       });
 
@@ -129,9 +163,9 @@ async function POST({ request }: { request: Request }) {
       urls: uploadResults.map((r) => r.url),
       results: uploadResults,
     });
-  } catch (e: any) {
+  } catch (e) {
     console.error('upload image failed:', e);
-    return respErr(e?.message || 'upload image failed');
+    return respErr('Upload failed');
   }
 }
 

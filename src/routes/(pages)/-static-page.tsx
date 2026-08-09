@@ -3,7 +3,12 @@ import { notFound, useLoaderData } from '@tanstack/react-router';
 
 import { envConfigs } from '@/config';
 import { m } from '@/paraglide/messages.js';
-import { baseLocale, getLocale, localizeUrl } from '@/paraglide/runtime.js';
+import {
+  baseLocale,
+  getLocale,
+  locales,
+  localizeUrl,
+} from '@/paraglide/runtime.js';
 
 type PageMeta = {
   title: string;
@@ -54,8 +59,67 @@ export function staticPageRouteOptions(slug: string) {
         meta: [
           { title: meta.title },
           { name: 'description', content: meta.description },
+          { property: 'og:title', content: meta.title },
+          { property: 'og:description', content: meta.description },
+          { property: 'og:type', content: 'article' },
+          { property: 'og:site_name', content: envConfigs.app_name },
+          { property: 'og:url', content: canonical },
+          { property: 'article:modified_time', content: meta.updated_at },
+          {
+            property: 'og:image',
+            content: `${envConfigs.app_url}/og-image.png`,
+          },
+          { property: 'og:image:width', content: '1200' },
+          { property: 'og:image:height', content: '630' },
+          { name: 'twitter:card', content: 'summary_large_image' },
+          { name: 'twitter:title', content: meta.title },
+          { name: 'twitter:description', content: meta.description },
+          {
+            name: 'twitter:image',
+            content: `${envConfigs.app_url}/og-image.png`,
+          },
+          {
+            'script:ld+json': {
+              '@context': 'https://schema.org',
+              '@type': 'Article',
+              headline: meta.title,
+              description: meta.description,
+              dateModified: meta.updated_at,
+              mainEntityOfPage: canonical,
+              author: {
+                '@type': 'Organization',
+                name: envConfigs.app_name,
+                url: envConfigs.app_url,
+              },
+              publisher: {
+                '@type': 'Organization',
+                name: envConfigs.app_name,
+                url: envConfigs.app_url,
+                logo: {
+                  '@type': 'ImageObject',
+                  url: `${envConfigs.app_url}/logo.svg`,
+                },
+              },
+            },
+          },
         ],
-        links: [{ rel: 'canonical', href: canonical }],
+        links: [
+          { rel: 'canonical', href: canonical },
+          ...locales.map((loc) => ({
+            rel: 'alternate',
+            hrefLang: loc,
+            href: localizeUrl(`${envConfigs.app_url}/${slug}`, {
+              locale: loc,
+            }).href,
+          })),
+          {
+            rel: 'alternate',
+            hrefLang: 'x-default',
+            href: localizeUrl(`${envConfigs.app_url}/${slug}`, {
+              locale: baseLocale,
+            }).href,
+          },
+        ],
       };
     },
     component: StaticPage,

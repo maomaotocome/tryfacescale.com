@@ -1,4 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="Favicon">
-  <rect width="512" height="512" rx="96" fill="#0a0a0a"/>
-  <text x="50%" y="50%" dy="0.04em" text-anchor="middle" dominant-baseline="central" font-family="Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, sans-serif" font-size="360" font-weight="700" fill="#ffffff">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="13" fill="#172332"/>
+  <path d="M21 16c-6 7-6 25 0 32M43 16c6 7 6 25 0 32M16 32h32M32 14v36" fill="none" stroke="#f4efe5" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="32" cy="32" r="4" fill="#c95637"/>
 </svg>

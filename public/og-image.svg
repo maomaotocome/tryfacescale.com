@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#f4efe5"/>
+  <g stroke="#d4c8b7" stroke-width="1">
+    <path d="M0 54h1200M0 102h1200M0 150h1200M0 198h1200M0 246h1200M0 294h1200M0 342h1200M0 390h1200M0 438h1200M0 486h1200M0 534h1200M0 582h1200"/>
+    <path d="M48 0v630M96 0v630M144 0v630M192 0v630M240 0v630M288 0v630M336 0v630M384 0v630M432 0v630M480 0v630M528 0v630M576 0v630M624 0v630M672 0v630M720 0v630M768 0v630M816 0v630M864 0v630M912 0v630M960 0v630M1008 0v630M1056 0v630M1104 0v630M1152 0v630"/>
+  </g>
+  <rect x="66" y="58" width="1068" height="514" rx="8" fill="#172332"/>
+  <g transform="translate(100 94)">
+    <rect width="58" height="58" rx="12" fill="#f4efe5"/>
+    <path d="M20 14c-6 7-6 23 0 30M38 14c6 7 6 23 0 30M14 29h30M29 11v36" fill="none" stroke="#172332" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="29" cy="29" r="4" fill="#c95637"/>
+  </g>
+  <text x="182" y="136" fill="#f4efe5" font-family="Manrope, sans-serif" font-size="27" font-weight="700">TRY FACE SCALE</text>
+  <text x="101" y="322" fill="#f4efe5" font-family="Georgia, serif" font-size="80" font-weight="700">A PSL estimate</text>
+  <text x="101" y="406" fill="#f4efe5" font-family="Georgia, serif" font-size="80" font-weight="700">you can inspect.</text>
+  <rect x="101" y="447" width="232" height="8" fill="#c95637"/>
+  <text x="101" y="506" fill="#b8afa4" font-family="Manrope, sans-serif" font-size="22">PSL 1–8 · GEOMETRY 0–100 · LOCAL PROCESSING</text>
+</svg>

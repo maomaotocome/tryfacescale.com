@@ -9,81 +9,44 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from '@tanstack/react-router';
-import { createServerFn } from '@tanstack/react-start';
 import { ThemeProvider } from 'next-themes';
 
 import { envConfigs } from '@/config';
 import { getQueryClient } from '@/lib/query-client';
-import { getLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
-import { Ads } from '@/components/analytics/ads';
-import { GoogleAnalytics } from '@/components/analytics/google-analytics';
-import { Plausible } from '@/components/analytics/plausible';
-import { CustomerService } from '@/components/customer-service';
-import { GoogleOneTap } from '@/components/google-one-tap';
+import { getLocale } from '@/paraglide/runtime.js';
 import { SandboxPreviewBridge } from '@/components/sandbox-preview-bridge';
 import { Toaster } from '@/components/ui/sonner';
 
-import '@fontsource-variable/inter';
+import '@fontsource-variable/manrope';
 import '@fontsource/libre-baskerville/400.css';
 import '@fontsource/libre-baskerville/700.css';
 import '@fontsource/libre-baskerville/400-italic.css';
 import '@/styles/globals.css';
 
-// Analytics IDs live in the DB config (1h-cached service). Fetched via a
-// server function so drizzle/db code never reaches the client bundle.
-const getAnalyticsConfigs = createServerFn().handler(async () => {
-  const { getAllConfigs } = await import('@/modules/config/service');
-  const configs = await getAllConfigs();
-  return {
-    gaId: configs.google_analytics_id?.trim() || '',
-    plausibleDomain: configs.plausible_domain?.trim() || '',
-    plausibleSrc: configs.plausible_src?.trim() || '',
-    adsenseCode: configs.adsense_code?.trim() || '',
-    crispWebsiteId:
-      configs.crisp_enabled === 'true'
-        ? configs.crisp_website_id?.trim() || ''
-        : '',
-    tawkPropertyId:
-      configs.tawk_enabled === 'true'
-        ? configs.tawk_property_id?.trim() || ''
-        : '',
-    tawkWidgetId:
-      configs.tawk_enabled === 'true'
-        ? configs.tawk_widget_id?.trim() || ''
-        : '',
-  };
-});
-
 export const Route = createRootRoute({
-  loader: () => getAnalyticsConfigs(),
-  head: () => {
-    // head() runs on the SSR server AND again on the client during hydration.
-    // On the client, app_url falls back to the localhost dev default when
-    // VITE_APP_URL wasn't inlined into the client bundle at build — which would
-    // emit a second, localhost set of hreflang links. Prefer the live origin
-    // on the client so it always matches; the server uses the configured URL.
-    const appUrl =
-      (typeof window !== 'undefined' && window.location?.origin) ||
-      envConfigs.app_url ||
-      '';
-    return {
-      meta: [
-        { charSet: 'utf-8' },
-        { name: 'viewport', content: 'width=device-width, initial-scale=1' },
-        { title: envConfigs.app_name },
-        { name: 'description', content: envConfigs.app_description },
-      ],
-      links: [
-        { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
-        { rel: 'apple-touch-icon', href: '/favicon.svg' },
-        ...locales.map((loc) => ({
-          rel: 'alternate',
-          hrefLang: loc,
-          href: localizeUrl(`${appUrl}/`, { locale: loc }).href,
-        })),
-      ],
-    };
-  },
+  head: () => ({
+    meta: [
+      { charSet: 'utf-8' },
+      {
+        name: 'viewport',
+        content: 'width=device-width, initial-scale=1, viewport-fit=cover',
+      },
+      { title: envConfigs.app_name },
+      { name: 'description', content: envConfigs.app_description },
+      { name: 'theme-color', content: '#f4efe5' },
+      {
+        name: 'robots',
+        content: 'index, follow, max-image-preview:large',
+      },
+    ],
+    // Canonical and hreflang URLs are route-specific and belong in each
+    // indexable page head; adding homepage alternates globally creates
+    // conflicting signals on deeper routes.
+    links: [
+      { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
+      { rel: 'apple-touch-icon', href: '/favicon.svg' },
+    ],
+  }),
   component: RootComponent,
   shellComponent: RootDocument,
   notFoundComponent: NotFound,
@@ -91,8 +54,6 @@ export const Route = createRootRoute({
 });
 
 function RootComponent() {
-  const analytics = Route.useLoaderData();
-
   return (
     <QueryClientProvider client={getQueryClient()}>
       <ThemeProvider
@@ -104,22 +65,6 @@ function RootComponent() {
         <Outlet />
         <SandboxPreviewBridge />
         <Toaster position="top-center" richColors />
-        <GoogleOneTap />
-        {analytics?.gaId ? (
-          <GoogleAnalytics measurementId={analytics.gaId} />
-        ) : null}
-        {analytics?.plausibleDomain || analytics?.plausibleSrc ? (
-          <Plausible
-            domain={analytics.plausibleDomain}
-            src={analytics.plausibleSrc || undefined}
-          />
-        ) : null}
-        {analytics?.adsenseCode ? <Ads code={analytics.adsenseCode} /> : null}
-        <CustomerService
-          crispWebsiteId={analytics?.crispWebsiteId || undefined}
-          tawkPropertyId={analytics?.tawkPropertyId || undefined}
-          tawkWidgetId={analytics?.tawkWidgetId || undefined}
-        />
       </ThemeProvider>
       {import.meta.env.DEV && <ReactQueryDevtools initialIsOpen={false} />}
     </QueryClientProvider>
@@ -127,13 +72,20 @@ function RootComponent() {
 }
 
 function RootDocument({ children }: { children: ReactNode }) {
+  const locale = getLocale();
   return (
-    <html lang={getLocale()} suppressHydrationWarning>
+    <html lang={locale} suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
       <body className="font-sans antialiased">
-        {children}
+        <a
+          href="#app-content"
+          className="bg-foreground text-background focus:ring-primary fixed top-3 left-3 z-[100] -translate-y-24 rounded-md px-4 py-3 text-sm font-bold transition-transform focus:translate-y-0 focus:ring-2 focus:outline-none"
+        >
+          {locale === 'zh' ? '跳到主要内容' : 'Skip to main content'}
+        </a>
+        <div id="app-content">{children}</div>
         <Scripts />
       </body>
     </html>
