@@ -29,8 +29,17 @@ export function Footer() {
                 {m['facescale.footer.calculator']()}
               </Link>
               <Link href="/psl-scale">{m['facescale.footer.psl']()}</Link>
+              <Link href="/psl-rating">{m['facescale.cluster.rating']()}</Link>
+              <Link href="/psl-score">{m['facescale.cluster.score']()}</Link>
             </FooterColumn>
             <FooterColumn title={m['facescale.footer.learn']()}>
+              <Link href="/psl-test">{m['facescale.cluster.test']()}</Link>
+              <Link href="/psl-calculator">
+                {m['facescale.cluster.calculator']()}
+              </Link>
+              <Link href="/psl-scale-woman">
+                {m['facescale.cluster.woman']()}
+              </Link>
               <Link href="/methodology">
                 {m['facescale.footer.methodology']()}
               </Link>

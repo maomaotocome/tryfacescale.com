@@ -1,0 +1,79 @@
+export const meta = {
+  title: 'Free PSL Test: Private 1–8 Face Analysis | Try Face Scale',
+  heading: 'Free PSL Test Online With Private Face Analysis',
+  eyebrow: 'Free PSL test guide',
+  description:
+    'Learn how an online PSL test works, which photo gives a stable result, what the score means and how to test privately without sign-up.',
+  updated_at: '2026-08-09',
+};
+
+## What is a PSL test?
+
+A **PSL test** is a photo-based face analysis that returns an estimate on the informal 1–8 PSL scale. The term is common in looksmaxxing and appearance-discussion communities. People use a PSL test to explore facial proportions, symmetry, harmony, angularity and the tier language attached to PSL scores.
+
+The PSL scale is not a scientific or medical standard, so an online PSL test cannot discover an objective attractiveness fact. Different tools use different models, categories and boundaries. A useful PSL test should explain what it actually measures, reject unsuitable photos and show uncertainty instead of presenting a mystery decimal as unquestionable truth.
+
+[Start the free PSL test](/#analyzer). Try Face Scale needs no sign-up, processes the photo locally and gives you the complete result rather than hiding the score behind a payment screen.
+
+## How does an AI PSL test work?
+
+An AI PSL test generally has two technical layers. First, a computer-vision model locates facial landmarks such as eye corners, the nose, mouth, chin and outer face. Second, a scoring model converts relationships between those points into categories or an overall estimate.
+
+Try Face Scale downloads a pinned MediaPipe Face Landmarker model to your browser. The selected image is decoded in the same tab, and the model identifies landmark coordinates without sending the photo to the application server. The PSL test then checks that the image contains exactly one sufficiently large face with acceptable pose, brightness and sharpness.
+
+After the quality gate, the tool calculates ratios normalized by face width or height. Normalization means resizing the same image should not change the underlying result. The PSL test combines four geometry dimensions into a 0–100 score, maps that score to a 1–8 estimate midpoint and adds an uncertainty range controlled by photo confidence.
+
+## What the free PSL test measures
+
+The free PSL test measures a deliberately limited set of two-dimensional relationships:
+
+- **Proportion:** face height-to-width, inner-eye spacing, nose width and mouth width.
+- **Symmetry:** corresponding left and right landmarks around the estimated centerline.
+- **Structural balance:** vertical facial sections and center alignment.
+- **Feature signals:** eye-line tilt and mouth-to-nose width relationships.
+
+Many competing PSL test pages also claim to judge skin quality, age, sexual dimorphism, personality or attractiveness with scientific accuracy. Try Face Scale does not make those inferences. A single photograph and landmark geometry do not support them reliably. The narrower scope makes the result auditable: every value shown can be tied to an actual normalized measurement.
+
+## What result do you get?
+
+The online PSL test returns two separate summaries. The first is an entertainment-oriented PSL estimate range on the 1–8 convention, paired with a neutral display tier. The second is an auditable geometry score from 0 to 100.
+
+The result dossier also includes the four dimension scores, photo confidence, quality checks, normalized measurements, scoring centers, tolerances, differences and model versions. A downloadable card contains the summary but never includes the original portrait or biometric landmark overlay.
+
+Showing both outputs prevents a PSL test from hiding subjective choices behind technical language. The geometry calculation is reproducible within a version. The PSL mapping is a published product convention. Neither result determines beauty, health, identity or personal value.
+
+## Best photo for a more consistent PSL test
+
+Photo quality is the biggest controllable source of variation. Use a sharp portrait with one person facing the camera directly. Keep the camera close to eye level, use a neutral expression and choose soft, even lighting. The full face should be visible without hair, hands or accessories covering important landmarks.
+
+Avoid a close wide-angle selfie. A phone held very near the face exaggerates central features and changes visible proportions. Avoid beauty filters, portrait retouching, strong side light, heavy makeup effects that obscure edges, tilted poses and screenshots with very low resolution.
+
+If you repeat the PSL test, use the same camera, approximate distance, lighting and expression. Comparing a studio portrait with a distorted casual selfie says more about photography than about a person's face.
+
+## Is the PSL test accurate?
+
+The landmark measurements are reasonably consistent when the photograph meets the quality requirements. That does not make the PSL test a validated attractiveness assessment. Accuracy has at least three separate meanings:
+
+1. **Landmark accuracy:** whether the model found the intended facial points.
+2. **Measurement repeatability:** whether similar photos produce similar normalized ratios.
+3. **Interpretive validity:** whether those ratios objectively measure attractiveness.
+
+Try Face Scale tests the first two layers and openly limits the third. The PSL test can calculate geometry; it cannot prove a universal definition of beauty. Read the exact weights and formulas in the [methodology](/methodology).
+
+## Is the free PSL test safe and private?
+
+The current Try Face Scale analysis runs locally. Your selected photo and detected landmarks are kept in browser memory, are not uploaded to an analysis API and disappear when you clear the tool or close the page. Analytics events exclude the image, coordinates and exact result.
+
+The PSL test accepts JPEG, PNG and WebP raster images, validates the decoded file and rejects unsupported formats. No account, email address or payment information is required. Read the full [privacy policy](/privacy) for the precise data flow.
+
+## PSL test vs. human face rating
+
+A human rating can consider expression, movement, styling, familiarity, cultural context and personal taste, but it is subjective and can be unkind. An automated PSL test is consistent about its formula, yet it sees only the information represented in one image and inherits the assumptions of its scoring model.
+
+Neither approach is an objective verdict. The best use of an online PSL test is to inspect how a defined set of measurements behaves and to learn the community vocabulary—not to rank other people or make decisions about relationships, employment or self-worth.
+
+## Take the PSL test without an account
+
+Choose a clear front-facing photo and the browser will guide you through the quality check, local measurement and result dossier. The entire free PSL test takes place on the homepage so there is one canonical analyzer and one consistent scoring version.
+
+[Take the free PSL test now](/#analyzer), learn how to [interpret a PSL score](/psl-score), or see how the [PSL calculator](/psl-calculator) converts measurements into a range.

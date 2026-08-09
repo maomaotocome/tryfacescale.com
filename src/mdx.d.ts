@@ -5,6 +5,8 @@ declare module '*.mdx' {
     title: string;
     description: string;
     updated_at: string;
+    heading?: string;
+    eyebrow?: string;
   };
 
   const MDXComponent: ComponentType<{

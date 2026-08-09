@@ -2,6 +2,7 @@ import { ArrowUpRight, Eye, Gauge, LockKeyhole, ScanFace } from 'lucide-react';
 
 import { Link } from '@/core/i18n/navigation';
 import { m } from '@/paraglide/messages.js';
+import { PslLearningHub } from '@/blocks/psl-learning-hub';
 
 const metrics = [
   { number: '01', title: 'proportion', icon: Gauge },
@@ -11,7 +12,18 @@ const metrics = [
 
 const steps = ['choose', 'check', 'read'] as const;
 
-const faqs = ['accuracy', 'privacy', 'psl', 'photo', 'meaning'] as const;
+const faqs = [
+  'accuracy',
+  'privacy',
+  'psl',
+  'photo',
+  'meaning',
+  'definition',
+  'chadlite',
+  'high_tier_normie',
+  'safe',
+  'real',
+] as const;
 
 export function FaceScaleSections() {
   return (
@@ -121,6 +133,8 @@ export function FaceScaleSections() {
           </div>
         </div>
       </section>
+
+      <PslLearningHub />
 
       <section className="border-border bg-background border-b">
         <div className="mx-auto max-w-[70rem] px-5 py-20 sm:px-8 lg:py-28">

@@ -6,13 +6,43 @@ import { baseLocale, locales, localizeUrl } from '@/paraglide/runtime.js';
 const ENTRIES = [
   {
     path: '',
-    lastModified: '2026-08-05',
+    lastModified: '2026-08-09',
     changeFrequency: 'weekly',
     priority: 1,
   },
   {
+    path: '/psl-rating',
+    lastModified: '2026-08-09',
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  },
+  {
+    path: '/psl-score',
+    lastModified: '2026-08-09',
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  },
+  {
+    path: '/psl-test',
+    lastModified: '2026-08-09',
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  },
+  {
+    path: '/psl-calculator',
+    lastModified: '2026-08-09',
+    changeFrequency: 'monthly',
+    priority: 0.9,
+  },
+  {
+    path: '/psl-scale-woman',
+    lastModified: '2026-08-09',
+    changeFrequency: 'monthly',
+    priority: 0.8,
+  },
+  {
     path: '/psl-scale',
-    lastModified: '2026-08-05',
+    lastModified: '2026-08-09',
     changeFrequency: 'monthly',
     priority: 0.9,
   },

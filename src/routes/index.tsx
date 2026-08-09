@@ -9,6 +9,7 @@ import { Header } from '@/blocks/header';
 import { Hero } from '@/blocks/hero';
 
 function HomePage() {
+  const locale = getLocale();
   const faqEntries = [
     {
       question: m['facescale.faq.accuracy.question'](),
@@ -30,12 +31,33 @@ function HomePage() {
       question: m['facescale.faq.meaning.question'](),
       answer: m['facescale.faq.meaning.answer'](),
     },
+    {
+      question: m['facescale.faq.definition.question'](),
+      answer: m['facescale.faq.definition.answer'](),
+    },
+    {
+      question: m['facescale.faq.chadlite.question'](),
+      answer: m['facescale.faq.chadlite.answer'](),
+    },
+    {
+      question: m['facescale.faq.high_tier_normie.question'](),
+      answer: m['facescale.faq.high_tier_normie.answer'](),
+    },
+    {
+      question: m['facescale.faq.safe.question'](),
+      answer: m['facescale.faq.safe.answer'](),
+    },
+    {
+      question: m['facescale.faq.real.question'](),
+      answer: m['facescale.faq.real.answer'](),
+    },
   ];
   const structuredData = {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'WebApplication',
+        '@id': `${envConfigs.app_url}/#webapp`,
         name: envConfigs.app_name,
         url: envConfigs.app_url,
         applicationCategory: 'UtilitiesApplication',
@@ -54,6 +76,28 @@ function HomePage() {
           'Symmetry and balance breakdown',
           'Downloadable privacy-safe result card',
         ],
+        inLanguage: locale,
+        publisher: { '@id': `${envConfigs.app_url}/#organization` },
+      },
+      {
+        '@type': 'WebSite',
+        '@id': `${envConfigs.app_url}/#website`,
+        url: envConfigs.app_url,
+        name: envConfigs.app_name,
+        alternateName: 'FaceScale',
+        description: m['facescale.meta.description'](),
+        inLanguage: locale,
+        publisher: { '@id': `${envConfigs.app_url}/#organization` },
+      },
+      {
+        '@type': 'Organization',
+        '@id': `${envConfigs.app_url}/#organization`,
+        name: envConfigs.app_name,
+        url: envConfigs.app_url,
+        logo: {
+          '@type': 'ImageObject',
+          url: `${envConfigs.app_url}/logo.svg`,
+        },
       },
       {
         '@type': 'FAQPage',

@@ -9,11 +9,14 @@ import {
   locales,
   localizeUrl,
 } from '@/paraglide/runtime.js';
+import { RelatedPslGuides } from '@/blocks/related-psl-guides';
 
 type PageMeta = {
   title: string;
   description: string;
   updated_at: string;
+  heading?: string;
+  eyebrow?: string;
 };
 
 type PageModule = {
@@ -37,6 +40,15 @@ function loadPage(slug: string, locale: string): PageModule | null {
 
 type LoaderData = { meta: PageMeta; slug: string; locale: string };
 
+const PSL_GUIDES = new Set([
+  'psl-scale',
+  'psl-rating',
+  'psl-score',
+  'psl-test',
+  'psl-calculator',
+  'psl-scale-woman',
+]);
+
 // Shared route options for static MDX pages. Each page gets its own
 // explicit route file (e.g. privacy-policy.tsx) so static segments
 // always outrank dynamic ones — add a new page by creating the MDX
@@ -55,6 +67,10 @@ export function staticPageRouteOptions(slug: string) {
       const canonical = localizeUrl(`${envConfigs.app_url}/${slug}`, {
         locale: locale as ReturnType<typeof getLocale>,
       }).href;
+      const home = localizeUrl(`${envConfigs.app_url}/`, {
+        locale: locale as ReturnType<typeof getLocale>,
+      }).href;
+      const headline = meta.heading ?? meta.title;
       return {
         meta: [
           { title: meta.title },
@@ -81,25 +97,46 @@ export function staticPageRouteOptions(slug: string) {
           {
             'script:ld+json': {
               '@context': 'https://schema.org',
-              '@type': 'Article',
-              headline: meta.title,
-              description: meta.description,
-              dateModified: meta.updated_at,
-              mainEntityOfPage: canonical,
-              author: {
-                '@type': 'Organization',
-                name: envConfigs.app_name,
-                url: envConfigs.app_url,
-              },
-              publisher: {
-                '@type': 'Organization',
-                name: envConfigs.app_name,
-                url: envConfigs.app_url,
-                logo: {
-                  '@type': 'ImageObject',
-                  url: `${envConfigs.app_url}/logo.svg`,
+              '@graph': [
+                {
+                  '@type': 'Article',
+                  headline,
+                  description: meta.description,
+                  dateModified: meta.updated_at,
+                  mainEntityOfPage: canonical,
+                  author: {
+                    '@type': 'Organization',
+                    name: envConfigs.app_name,
+                    url: envConfigs.app_url,
+                  },
+                  publisher: {
+                    '@type': 'Organization',
+                    name: envConfigs.app_name,
+                    url: envConfigs.app_url,
+                    logo: {
+                      '@type': 'ImageObject',
+                      url: `${envConfigs.app_url}/logo.svg`,
+                    },
+                  },
                 },
-              },
+                {
+                  '@type': 'BreadcrumbList',
+                  itemListElement: [
+                    {
+                      '@type': 'ListItem',
+                      position: 1,
+                      name: envConfigs.app_name,
+                      item: home,
+                    },
+                    {
+                      '@type': 'ListItem',
+                      position: 2,
+                      name: headline,
+                      item: canonical,
+                    },
+                  ],
+                },
+              ],
             },
           },
         ],
@@ -137,8 +174,13 @@ function StaticPage() {
   return (
     <article>
       <header className="border-border mb-6 border-b pb-5">
+        {meta.eyebrow ? (
+          <p className="text-primary mb-3 text-xs font-extrabold tracking-[0.14em] uppercase">
+            {meta.eyebrow}
+          </p>
+        ) : null}
         <h1 className="text-foreground text-3xl font-semibold tracking-tight md:text-4xl">
-          {meta.title}
+          {meta.heading ?? meta.title}
         </h1>
         <p className="text-muted-foreground mt-2 text-sm">{meta.description}</p>
         <p className="text-muted-foreground mt-2 text-xs">
@@ -148,6 +190,7 @@ function StaticPage() {
       <div className="text-foreground/90 text-[15px] leading-7">
         <Content />
       </div>
+      {PSL_GUIDES.has(slug) ? <RelatedPslGuides current={slug} /> : null}
     </article>
   );
 }
