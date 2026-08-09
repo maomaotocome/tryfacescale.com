@@ -1,0 +1,88 @@
+export const meta = {
+  title: 'Free PSL Score Test: Check Your Score | Try Face Scale',
+  heading: 'Check and Understand Your PSL Score for Free',
+  eyebrow: 'PSL score guide',
+  description:
+    'Understand the 1–8 PSL score, tier ranges, confidence and the difference between a PSL estimate and an auditable geometry score.',
+  updated_at: '2026-08-09',
+};
+
+## What is a PSL score?
+
+A **PSL score** is an informal numerical estimate used by online appearance and looksmaxxing communities. Most versions use a scale from about 1 to 8, although some communities extend the lower boundary to 0.25. The PSL score is intended to summarize ideas such as facial harmony, proportions, symmetry, angularity and presentation in one number.
+
+There is no official PSL score formula. A score is not produced by a recognized medical, psychological or academic standard, and there is no universal dataset that makes a 5.2 identical across every site. The number only has meaning in the context of the method that generated it.
+
+[Check your PSL score with Try Face Scale](/#analyzer). The free tool returns a PSL estimate range and a separate 0–100 geometry score, then exposes the measurements and limits behind both.
+
+## PSL score ranges explained
+
+Try Face Scale maps the midpoint of its estimate to six neutral tiers:
+
+| PSL score range | Display tier                 | Practical reading                     |
+| --------------: | ---------------------------- | ------------------------------------- |
+|         1.0–2.4 | Tier I · Low range           | Lower end of this product's mapping   |
+|         2.5–3.4 | Tier II · Lower-middle range | Below the mapping midpoint            |
+|         3.5–4.4 | Tier III · Midrange          | Around the middle of the mapping      |
+|         4.5–5.4 | Tier IV · Upper-middle range | Above the mapping midpoint            |
+|         5.5–6.4 | Tier V · High range          | Close to the upper reference patterns |
+|         6.5–8.0 | Tier VI · Top range          | Upper end of this product's mapping   |
+
+These PSL score ranges are not population percentiles. Claims such as “top 1%” require representative rating data that most PSL calculators do not publish. Community terms including normie, high tier normie, Chadlite, Stacylite, Chad and Stacy may be attached to similar bands, but the boundaries vary and the terms can be reductive. Neutral tiers keep attention on the measurement rather than turning a PSL score into an identity.
+
+## PSL score vs. geometry score
+
+Try Face Scale shows two separate outputs because they answer different questions.
+
+The **PSL score estimate** translates the result into the familiar community 1–8 language. It is shown as a range, such as 4.6–5.4, because the source photograph and the conversion both contain uncertainty.
+
+The **geometry score** is a versioned 0–100 calculation built from normalized landmark relationships. It combines proportion, symmetry, structural balance and selected feature signals. You can inspect each measurement, its scoring center, its tolerance and its contribution.
+
+Separating the outputs prevents a common misunderstanding. A high geometry score means the selected measurements sit closer to this version's reference centers. It does not prove that the face is objectively more attractive. The PSL score is an entertainment mapping layered on top of those measurements, not a scientific truth discovered by AI.
+
+## How Try Face Scale calculates a PSL score
+
+After a clear photo passes the quality checks, the browser calculates normalized ratios. Distances are divided by face width or height so merely resizing an image does not change the PSL score. The geometry score uses four weighted dimensions:
+
+- Facial proportions: 35%
+- Left-right symmetry: 30%
+- Structural balance: 25%
+- Selected feature signals: 10%
+
+The current mapping converts the 0–100 geometry score to a midpoint on the 1–8 scale. Photo confidence controls the uncertainty around that midpoint. A lower-confidence photo produces a wider PSL score range; an unsuitable photo is rejected. The exact formulas, centers and tolerances are published on the [methodology page](/methodology), along with version names and validation limits.
+
+## Why the result is a PSL score range
+
+Many face-rating tools display a precise decimal because precision looks authoritative. A result such as 6.37, however, does not prove that the underlying concept can be measured to hundredths. A two-dimensional photo changes with focal length, camera distance, light, expression and pose. Even reliable landmark coordinates do not remove uncertainty from the social concept of attractiveness.
+
+A PSL score range communicates that limit. Try Face Scale widens the range when pose, image sharpness, brightness or face coverage reduce confidence. The range helps distinguish a stable measurement pattern from noise introduced by the photograph.
+
+## What is a high PSL score?
+
+Within this product's mapping, a midpoint above 5.5 appears in the high or top display tiers. That is a description of the mapping, not proof of rarity or universal attractiveness. Other PSL score tools may set different boundaries, use different ingredients or assign a single number without publishing how it was calculated.
+
+Do not compare exact PSL scores across different sites as though the units were standardized. If you want to compare two photos, use the same tool version, similar lighting, the same camera distance and a neutral front-facing pose. Look for consistent changes across the measurement breakdown rather than celebrating a movement of one or two tenths.
+
+## Why two photos can get different PSL scores
+
+A selfie taken close to a wide-angle phone lens can enlarge the center of the face relative to the sides. A camera placed below eye level changes visible proportions. Shadows can affect detection quality, and a smile moves several landmarks used in width and balance calculations. Mirroring, cropping and head tilt can also shift a PSL score.
+
+For the most repeatable result:
+
+1. Use one face with the full outline visible.
+2. Place the camera near eye level and farther away than arm's length when possible.
+3. Face the camera directly with a neutral expression.
+4. Use soft, even light and avoid beauty filters.
+5. Compare only photos with similar framing.
+
+## Is a PSL score real or scientific?
+
+The distances measured in an image are real calculations. The decision to combine those distances into a 0–100 geometry score is a transparent product model. The conversion of that model into a PSL score is an informal interpretation. None of those layers creates an objective measurement of human worth, desirability or social outcome.
+
+Use the PSL score for entertainment and for understanding the vocabulary used by online communities. If appearance scoring creates distress or compulsive retesting, stop using the tool and speak with someone you trust or a qualified professional.
+
+## Check your PSL score privately
+
+Your photo is decoded and analyzed locally in your browser. It is not uploaded to Try Face Scale, stored in an account or used to train a model. The free result includes the PSL score range, geometry score, tier, confidence, measurement table and algorithm version.
+
+[Run the free PSL score test](/#analyzer), explore the broader [PSL scale guide](/psl-scale), or compare the terminology in the [PSL rating guide](/psl-rating).

@@ -22,6 +22,11 @@ The current identifiers are `facescale-v2.0` and `psl-estimate-v1.0`. Results ar
 | `/`                       | Canonical free PSL test, geometry analyzer and FAQ           |
 | `/face-rating-calculator` | Permanent redirect to the canonical homepage tool            |
 | `/psl-scale`              | PSL tiers, mapping, limits and responsible interpretation    |
+| `/psl-rating`             | PSL rating guide and responsible score interpretation        |
+| `/psl-score`              | PSL score ranges and geometry score distinctions             |
+| `/psl-test`               | Photo requirements and free PSL test entry point             |
+| `/psl-calculator`         | Calculator workflow, privacy and result explanation          |
+| `/psl-scale-woman`        | Contextual guide to the PSL scale for women                  |
 | `/methodology`            | Quality checks, measurements, weights and limitations        |
 | `/privacy`                | Local processing and third-party runtime download disclosure |
 | `/about`                  | Product principles                                           |
@@ -56,6 +61,7 @@ VITE_APP_URL=https://tryfacescale.com
 VITE_APP_NAME=Try Face Scale
 VITE_APP_DESCRIPTION=Private, auditable PSL estimates and facial geometry analysis that run in your browser.
 VITE_APP_LOGO=/logo.svg
+VITE_CONTACT_EMAIL=hello@tryfacescale.com
 ```
 
 The repository self-hosts the pinned MediaPipe ES-module WebAssembly runtime and versioned Face Landmarker model under `/public/models/mediapipe`. Cloudflare can cache these versioned assets at the edge, so analysis does not depend on a third-party model CDN. The selected photo is never included in an asset request.
@@ -68,4 +74,4 @@ The repository self-hosts the pinned MediaPipe ES-module WebAssembly runtime and
 - MediaPipe Tasks Vision `0.10.35`
 - ShipAny business modules retained for future auth, billing and admin needs
 
-ShipAny attribution is retained in the site footer. See [LICENSE](./LICENSE) for licensing terms.
+See [LICENSE](./LICENSE) for licensing terms.

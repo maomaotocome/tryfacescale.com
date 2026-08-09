@@ -16,11 +16,11 @@ export function Header() {
   ];
 
   return (
-    <header className="bg-background/92 border-border/80 sticky top-0 z-50 border-b backdrop-blur-md">
+    <header className="bg-background/94 border-border/80 sticky top-0 z-50 border-b backdrop-blur-md">
       <div className="mx-auto flex h-[4.5rem] max-w-[90rem] items-center justify-between px-5 sm:px-8 lg:px-12">
         <Link
           href="/"
-          className="flex min-h-11 items-center gap-3"
+          className="focus-visible:ring-primary flex min-h-11 items-center gap-3 rounded-md focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           aria-label={envConfigs.app_name}
         >
           <BrandMark />
@@ -37,7 +37,7 @@ export function Header() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-muted-foreground hover:text-foreground text-[0.78rem] font-bold tracking-[0.08em] uppercase transition-colors"
+              className="facescale-nav-link text-muted-foreground hover:text-foreground focus-visible:ring-primary relative flex min-h-11 items-center text-[0.78rem] font-bold tracking-[0.08em] uppercase transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
             >
               {link.label}
             </Link>
@@ -52,7 +52,7 @@ export function Header() {
           <LocaleSelector />
           <Link
             href="/#analyzer"
-            className="bg-foreground text-background hover:bg-primary hover:text-primary-foreground rounded-md px-4 py-2.5 text-sm font-bold transition-colors"
+            className="bg-foreground text-background hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary inline-flex min-h-11 items-center rounded-md px-4 py-2.5 text-sm font-bold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
           >
             {m['facescale.nav.analyze']()}
           </Link>
@@ -61,7 +61,7 @@ export function Header() {
         <button
           type="button"
           onClick={() => setOpen((value) => !value)}
-          className="border-border bg-card rounded-md border p-3 sm:hidden"
+          className="border-border bg-card hover:border-foreground focus-visible:ring-primary min-h-11 min-w-11 cursor-pointer touch-manipulation rounded-md border p-3 transition-colors focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none sm:hidden"
           aria-expanded={open}
           aria-controls="mobile-navigation"
           aria-label={
@@ -83,7 +83,7 @@ export function Header() {
                 key={link.href}
                 href={link.href}
                 onClick={() => setOpen(false)}
-                className="hover:bg-muted rounded-md px-3 py-3 text-sm font-bold"
+                className="hover:bg-muted focus-visible:ring-primary flex min-h-11 items-center rounded-md px-3 py-3 text-sm font-bold focus-visible:ring-2 focus-visible:outline-none"
               >
                 {link.label}
               </Link>
@@ -94,7 +94,7 @@ export function Header() {
             <Link
               href="/#analyzer"
               onClick={() => setOpen(false)}
-              className="bg-foreground text-background rounded-md px-4 py-2.5 text-sm font-bold"
+              className="bg-foreground text-background focus-visible:ring-primary inline-flex min-h-11 items-center rounded-md px-4 py-2.5 text-sm font-bold focus-visible:ring-2 focus-visible:outline-none"
             >
               {m['facescale.nav.analyze']()}
             </Link>

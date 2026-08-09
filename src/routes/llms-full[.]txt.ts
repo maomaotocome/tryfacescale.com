@@ -16,6 +16,32 @@ const STATIC_PAGES: { path: string; title: string; description: string }[] = [
       '1–8 tiers, mapping, limitations and responsible interpretation',
   },
   {
+    path: '/psl-rating',
+    title: 'PSL Rating Guide',
+    description: 'Rating meaning, dimensions, ranges, accuracy and privacy',
+  },
+  {
+    path: '/psl-score',
+    title: 'PSL Score Guide',
+    description: '1–8 score ranges, confidence and geometry-score differences',
+  },
+  {
+    path: '/psl-test',
+    title: 'Free PSL Test Guide',
+    description: 'Test workflow, photo protocol, results, accuracy and safety',
+  },
+  {
+    path: '/psl-calculator',
+    title: 'PSL Calculator Guide',
+    description:
+      'Calculator inputs, formulas, comparisons and local processing',
+  },
+  {
+    path: '/psl-scale-woman',
+    title: 'PSL Scale for Women',
+    description: 'Female PSL terminology, limitations and responsible use',
+  },
+  {
     path: '/methodology',
     title: 'Methodology',
     description:

@@ -1,0 +1,76 @@
+export const meta = {
+  title: 'Free PSL Calculator: Private Face Rating | Try Face Scale',
+  heading: 'Free PSL Calculator and Face Rating Tool',
+  eyebrow: 'PSL calculator guide',
+  description:
+    'See how a PSL calculator turns facial measurements into a 1–8 estimate, how it differs from golden-ratio tools and how to calculate privately.',
+  updated_at: '2026-08-09',
+};
+
+## What is a PSL calculator?
+
+A **PSL calculator** is a face-rating tool that converts information from a photograph into an estimate on the informal PSL scale. Most PSL calculator results use a range from 1 to 8 and borrow vocabulary from looksmaxxing communities, including normie, high tier normie, Chadlite, Stacylite and Chad. The calculator may consider proportions, symmetry, harmony, angularity or other visual signals.
+
+There is no official PSL calculator formula. Different websites choose different landmarks, reference values, category weights and tier boundaries. Some use a remote generative AI model and return prose. Others use computer vision to calculate geometry. A number without a published method cannot be meaningfully compared with a result from another calculator.
+
+[Open the free PSL calculator](/#analyzer). Try Face Scale runs locally in your browser and shows both the 1–8 estimate and the geometry evidence used to create it.
+
+## How the Try Face Scale calculator works
+
+The PSL calculator follows an inspectable pipeline:
+
+1. You select one JPEG, PNG or WebP portrait.
+2. The browser decodes the image and loads a pinned MediaPipe face-landmark model.
+3. The tool rejects photos with no face, multiple faces, excessive pose, insufficient face size, poor brightness or low sharpness.
+4. Landmark distances are normalized by detected face width or height.
+5. Four geometry dimensions combine into a versioned 0–100 score.
+6. The geometry score maps to a conservative PSL estimate midpoint.
+7. Photo confidence determines how wide the displayed estimate range becomes.
+
+This PSL calculator never needs to identify the person. It does not infer ethnicity, age, gender, health or personality. The photo and landmark coordinates remain in the current browser tab rather than being sent to the application server.
+
+## Measurements used by the PSL calculator
+
+The geometry model uses face height-to-width, inner-eye distance, nose width, mouth width, mouth-to-nose width, eye-line tilt, paired landmark symmetry, vertical facial sections and center alignment. Each measurement has a published center and tolerance for the current model version.
+
+Those values are product parameters, not medical norms or demographic averages. When a measurement is close to the selected center, it contributes more to its dimension score. The contribution falls as the distance grows. The full formula and current values are available on the [methodology page](/methodology).
+
+The PSL calculator weights facial proportion at 35%, left-right symmetry at 30%, structural balance at 25% and selected feature signals at 10%. No single nose, jaw or eye measurement can dominate the complete result.
+
+## PSL calculator vs. golden ratio calculator
+
+A golden-ratio face calculator compares selected distances with the mathematical constant phi, approximately 1.618, or with an idealized mask derived from it. That approach is visually memorable but does not establish a universal beauty rule. Human faces are three-dimensional, populations vary and attractiveness is influenced by far more than a single ratio.
+
+A PSL calculator uses the vocabulary of the PSL community instead of one mathematical constant. Depending on the site, it may combine harmony, dimorphism, angularity, symmetry, skin presentation and feature details. Try Face Scale narrows that scope to measurable geometry and publishes the conversion to the PSL range.
+
+The two calculator types therefore answer different questions. A golden-ratio result asks how closely selected relationships resemble an idealized template. A PSL calculator asks how a defined scoring model maps the photo into community rating language. Neither creates an objective attractiveness fact.
+
+## PSL calculator vs. a simple 1–10 face rating
+
+A casual 1–10 rating is an opinion. It may reflect expression, styling, charisma, cultural expectations or the rater's personal preferences. It usually provides no repeatable method.
+
+The PSL calculator applies the same versioned equations each time, making it more consistent about the narrow inputs it uses. That consistency is useful for auditing the measurement process, but it does not remove the subjective decision to choose reference centers, weights and tier language. A repeatable formula can still measure a limited construct.
+
+## Why this PSL calculator gives a range
+
+Many calculators return a decimal such as 6.27 because precision feels convincing. The photograph does not justify that certainty. Wide-angle distortion, camera height, expression, shadows, cropping and head pose can change the visible geometry. The informal PSL concept also has no standardized unit.
+
+Try Face Scale displays a range around the estimate midpoint. Better photo quality narrows the range; weaker confidence widens it. An unsuitable photo gets a correction message instead of a number. The range is more honest about the information available to the PSL calculator.
+
+## How to use the free PSL calculator
+
+Choose one clear, front-facing photo taken close to eye level. Use even lighting, keep a neutral expression and avoid filters or a very close wide-angle selfie. The face should be large enough to measure without being cropped at the chin or forehead.
+
+After the PSL calculator finishes, read the measurement breakdown before the tier. Check the photo-confidence indicators, inspect which dimensions moved the geometry score and note the scoring versions. If you compare photos, use similar framing and the same version. A change of a few tenths is often photographic variation rather than a real change.
+
+## Is the PSL calculator accurate?
+
+The calculator accurately executes its published formula when the required landmarks are available. That statement is different from claiming that the formula objectively measures attractiveness. Computer vision can locate points and calculate distances; the conversion of those distances into a PSL estimate remains an entertainment convention.
+
+Try Face Scale exposes this distinction in the interface. You see an auditable geometry score and a separate PSL range. You can inspect the raw ratios, scoring centers, tolerances, confidence and model version instead of trusting a black-box label.
+
+## A private PSL calculator with no sign-up
+
+The image is processed on your device. It is not added to a user account, sent to a cloud face-analysis endpoint or retained for model training. The complete PSL calculator result is free and no email address is required.
+
+[Use the free PSL calculator](/#analyzer), read the [PSL score guide](/psl-score), or explore the broader [PSL scale explanation](/psl-scale).

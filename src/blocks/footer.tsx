@@ -23,14 +23,23 @@ export function Footer() {
               {m['facescale.footer.tagline']()}
             </p>
           </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-8 min-[420px]:grid-cols-2 sm:grid-cols-3">
             <FooterColumn title={m['facescale.footer.tools']()}>
               <Link href="/#analyzer">
                 {m['facescale.footer.calculator']()}
               </Link>
               <Link href="/psl-scale">{m['facescale.footer.psl']()}</Link>
+              <Link href="/psl-rating">{m['facescale.cluster.rating']()}</Link>
+              <Link href="/psl-score">{m['facescale.cluster.score']()}</Link>
             </FooterColumn>
             <FooterColumn title={m['facescale.footer.learn']()}>
+              <Link href="/psl-test">{m['facescale.cluster.test']()}</Link>
+              <Link href="/psl-calculator">
+                {m['facescale.cluster.calculator']()}
+              </Link>
+              <Link href="/psl-scale-woman">
+                {m['facescale.cluster.woman']()}
+              </Link>
               <Link href="/methodology">
                 {m['facescale.footer.methodology']()}
               </Link>
@@ -39,6 +48,9 @@ export function Footer() {
             <FooterColumn title={m['facescale.footer.legal']()}>
               <Link href="/privacy">{m['facescale.footer.privacy']()}</Link>
               <Link href="/terms">{m['facescale.footer.terms']()}</Link>
+              <a href={`mailto:${envConfigs.contact_email}`}>
+                {envConfigs.contact_email}
+              </a>
             </FooterColumn>
           </div>
         </div>

@@ -6,6 +6,7 @@
 :root {
   --font-sans: 'Manrope Variable', 'Manrope', sans-serif;
   --font-serif-display: 'Libre Baskerville', serif;
+  --motion-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
@@ -135,6 +136,8 @@
   body {
     @apply bg-background text-foreground;
     min-height: 100vh;
+    overflow-x: clip;
+    font-kerning: normal;
     background-image:
       linear-gradient(
         color-mix(in oklch, var(--foreground) 3%, transparent) 1px,
@@ -155,8 +158,10 @@
 
   button,
   a,
-  input {
+  input,
+  summary {
     -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -182,6 +187,11 @@
         color-mix(in oklch, var(--accent) 42%, transparent),
         transparent 25rem
       ),
+      radial-gradient(
+        circle at 88% 10%,
+        color-mix(in oklch, var(--primary) 5%, transparent),
+        transparent 22rem
+      ),
       color-mix(in oklch, var(--background) 96%, var(--card));
   }
 
@@ -193,6 +203,116 @@
       transparent 1px,
       transparent 12px
     );
+  }
+
+  .facescale-upload-grid {
+    background-image:
+      linear-gradient(
+        color-mix(in oklch, var(--foreground) 3.5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in oklch, var(--foreground) 3.5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 28px 28px;
+    background-position: -1px -1px;
+  }
+
+  .facescale-measurement-plate {
+    background:
+      linear-gradient(
+        color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in oklch, var(--foreground) 5%, transparent) 1px,
+        transparent 1px
+      ),
+      color-mix(in oklch, var(--card) 92%, var(--background));
+    background-size: 24px 24px;
+  }
+
+  .facescale-dark-grid {
+    background-image:
+      linear-gradient(
+        color-mix(in oklch, var(--background) 3.5%, transparent) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        color-mix(in oklch, var(--background) 3.5%, transparent) 1px,
+        transparent 1px
+      );
+    background-size: 40px 40px;
+  }
+
+  .facescale-cta-grid {
+    background-image: repeating-linear-gradient(
+      -55deg,
+      color-mix(in oklch, var(--primary-foreground) 5%, transparent) 0,
+      color-mix(in oklch, var(--primary-foreground) 5%, transparent) 1px,
+      transparent 1px,
+      transparent 16px
+    );
+  }
+
+  .facescale-nav-link::after {
+    position: absolute;
+    right: 0;
+    bottom: 0.38rem;
+    left: 0;
+    height: 1px;
+    content: '';
+    background: var(--primary);
+    opacity: 0;
+    transform: scaleX(0.35);
+    transform-origin: center;
+    transition:
+      transform 220ms var(--motion-ease-out),
+      opacity 160ms ease-out;
+  }
+
+  html:lang(zh) .facescale-hero-title {
+    font-size: clamp(2.7rem, 5.2vw, 4.75rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+  }
+
+  @media (hover: hover) {
+    .facescale-nav-link:hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+  }
+
+  .facescale-reveal {
+    animation: facescale-reveal 680ms var(--motion-ease-out) both;
+  }
+
+  .facescale-reveal-1 {
+    animation-delay: 70ms;
+  }
+
+  .facescale-reveal-2 {
+    animation-delay: 140ms;
+  }
+
+  .facescale-reveal-3 {
+    animation-delay: 210ms;
+  }
+
+  @keyframes facescale-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
   }
 
   .text-balance {

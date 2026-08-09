@@ -254,10 +254,10 @@ export function FaceAnalyzer({ compact = false }: { compact?: boolean }) {
   return (
     <section
       id="analyzer"
-      className="bg-card border-foreground relative scroll-mt-24 overflow-hidden border shadow-[8px_8px_0_0_color-mix(in_oklch,var(--foreground)_18%,transparent)]"
+      className="bg-card border-foreground relative scroll-mt-24 overflow-hidden border shadow-[7px_7px_0_0_color-mix(in_oklch,var(--foreground)_16%,transparent)]"
       aria-labelledby="analyzer-title"
     >
-      <div className="border-foreground flex items-center justify-between border-b px-4 py-3 sm:px-5">
+      <div className="border-foreground bg-card/95 flex min-h-12 items-center justify-between gap-4 border-b px-4 py-3 sm:px-5">
         <div className="flex items-center gap-2.5">
           <ScanFace className="text-primary size-4" />
           <h2
@@ -267,7 +267,8 @@ export function FaceAnalyzer({ compact = false }: { compact?: boolean }) {
             {m['facescale.analyzer.title']()}
           </h2>
         </div>
-        <span className="text-muted-foreground text-[0.68rem] font-bold tracking-[0.12em] uppercase">
+        <span className="text-muted-foreground hidden items-center gap-2 text-[0.68rem] font-bold tracking-[0.12em] uppercase min-[420px]:flex">
+          <span className="size-1.5 rounded-full bg-emerald-600 dark:bg-emerald-400" />
           01 / {m['facescale.analyzer.local']()}
         </span>
       </div>
@@ -300,7 +301,7 @@ export function FaceAnalyzer({ compact = false }: { compact?: boolean }) {
                 setDragging(false);
                 chooseFile(event.dataTransfer.files[0]);
               }}
-              className={`group relative flex min-h-[22rem] w-full overflow-hidden border border-dashed text-left transition-colors ${
+              className={`facescale-upload-grid group focus-visible:ring-primary focus-visible:ring-offset-card relative flex min-h-[22rem] w-full cursor-pointer touch-manipulation overflow-hidden border border-dashed text-left transition-[color,background-color,border-color] duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none ${
                 dragging
                   ? 'border-primary bg-primary/8'
                   : 'border-foreground/45 hover:border-primary bg-background/55'
@@ -337,7 +338,7 @@ export function FaceAnalyzer({ compact = false }: { compact?: boolean }) {
               ) : (
                 <div className="flex w-full flex-col items-center justify-center px-6 py-12 text-center">
                   <FaceBlueprint />
-                  <div className="bg-foreground text-background mt-8 inline-flex size-11 items-center justify-center rounded-md transition-transform group-hover:-translate-y-1">
+                  <div className="bg-foreground text-background group-hover:bg-primary group-hover:text-primary-foreground mt-8 inline-flex size-11 items-center justify-center rounded-md transition-colors duration-200">
                     <Upload className="size-5" />
                   </div>
                   <p className="mt-5 font-serif text-2xl font-bold tracking-[-0.04em]">
@@ -353,7 +354,7 @@ export function FaceAnalyzer({ compact = false }: { compact?: boolean }) {
               )}
             </button>
 
-            <div className="mt-4 flex items-start gap-2.5">
+            <div className="border-foreground/20 mt-4 flex items-start gap-2.5 border-t pt-4">
               <LockKeyhole className="mt-0.5 size-4 shrink-0 text-emerald-700 dark:text-emerald-400" />
               <p className="text-muted-foreground text-xs leading-5">
                 {m['facescale.analyzer.privacy']()}
@@ -376,7 +377,7 @@ export function FaceAnalyzer({ compact = false }: { compact?: boolean }) {
                   type="button"
                   onClick={analyze}
                   disabled={status === 'working'}
-                  className="bg-primary text-primary-foreground hover:bg-foreground hover:text-background flex min-h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold transition-colors disabled:cursor-wait disabled:opacity-75"
+                  className="bg-primary text-primary-foreground hover:bg-foreground hover:text-background focus-visible:ring-primary flex min-h-12 cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-md px-5 text-sm font-extrabold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-wait disabled:opacity-75"
                 >
                   {status === 'working' ? (
                     <LoaderCircle className="size-4 animate-spin" />
@@ -391,7 +392,7 @@ export function FaceAnalyzer({ compact = false }: { compact?: boolean }) {
                   type="button"
                   onClick={reset}
                   disabled={status === 'working'}
-                  className="border-foreground/35 hover:border-foreground min-h-12 rounded-md border px-5 text-sm font-bold disabled:opacity-50"
+                  className="border-foreground/35 hover:border-foreground hover:bg-muted focus-visible:ring-primary min-h-12 cursor-pointer touch-manipulation rounded-md border px-5 text-sm font-bold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {m['facescale.analyzer.clear']()}
                 </button>
@@ -523,8 +524,8 @@ function ResultPanel({
                   <p className="text-sm font-bold">{labels[metric.key]}</p>
                   <div className="bg-muted mt-2 h-1.5 overflow-hidden">
                     <div
-                      className="bg-foreground h-full transition-[width] duration-700 motion-reduce:transition-none"
-                      style={{ width: `${metric.score}%` }}
+                      className="bg-foreground h-full origin-left transition-transform duration-700 motion-reduce:transition-none"
+                      style={{ transform: `scaleX(${metric.score / 100})` }}
                       role="progressbar"
                       aria-label={labels[metric.key]}
                       aria-valuemin={0}
@@ -561,7 +562,7 @@ function ResultPanel({
       </div>
 
       <details className="group border-foreground mt-7 min-w-0 border-y">
-        <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-extrabold marker:hidden">
+        <summary className="hover:text-primary focus-visible:ring-primary flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 text-sm font-extrabold transition-colors marker:hidden focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none">
           <span className="flex items-center gap-2">
             <Eye className="text-primary size-4" />
             {m['facescale.result.inspect_measurements']()}
@@ -574,7 +575,12 @@ function ResultPanel({
           <p className="text-muted-foreground max-w-3xl text-xs leading-5">
             {m['facescale.result.reference_note']()}
           </p>
-          <div className="mt-4 max-w-full overflow-x-auto overscroll-x-contain">
+          <div
+            role="region"
+            aria-label={m['facescale.result.inspect_measurements']()}
+            tabIndex={0}
+            className="focus-visible:ring-primary mt-4 max-w-full overflow-x-auto overscroll-x-contain focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
+          >
             <table className="w-full min-w-[34rem] border-collapse text-left text-xs">
               <thead className="text-muted-foreground border-b">
                 <tr>
@@ -673,7 +679,7 @@ function ResultPanel({
         <button
           type="button"
           onClick={onDownload}
-          className="bg-foreground text-background hover:bg-primary hover:text-primary-foreground flex min-h-12 items-center justify-center gap-2 rounded-md px-5 text-sm font-bold transition-colors"
+          className="bg-foreground text-background hover:bg-primary hover:text-primary-foreground focus-visible:ring-primary flex min-h-12 cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-md px-5 text-sm font-bold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <Download className="size-4" />
           {m['facescale.result.download']()}
@@ -681,7 +687,7 @@ function ResultPanel({
         <button
           type="button"
           onClick={onReset}
-          className="border-foreground/40 hover:border-foreground flex min-h-12 items-center justify-center gap-2 rounded-md border px-5 text-sm font-bold"
+          className="border-foreground/40 hover:border-foreground hover:bg-muted focus-visible:ring-primary flex min-h-12 cursor-pointer touch-manipulation items-center justify-center gap-2 rounded-md border px-5 text-sm font-bold transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:outline-none"
         >
           <RotateCcw className="size-4" />
           {m['facescale.result.another']()}
